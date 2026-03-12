@@ -1,0 +1,251 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60vh;
+  gap: 2rem;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  color: var(--secondary);
+  margin-bottom: 1.5rem;
+  animation: slideUp 0.8s ease-out;
+}
+
+.hero-title span {
+  background: linear-gradient(45deg, var(--primary), #ff9f1c);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  animation: slideUp 1s ease-out;
+}
+
+.hero-actions {
+  animation: slideUp 1.2s ease-out;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-hero {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+}
+
+.btn-hero-outline {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border-radius: 30px;
+}
+
+.hero-images {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.decorative-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: -1;
+  animation: pulse 6s infinite alternate;
+}
+
+.circle-1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 107, 53, 0.4);
+  top: 10%;
+  right: 20%;
+}
+
+.circle-2 {
+  width: 250px;
+  height: 250px;
+  background: rgba(255, 159, 28, 0.4);
+  bottom: 10%;
+  left: 10%;
+  animation-delay: 2s;
+}
+
+.home-glass-card {
+  padding: 2rem;
+  text-align: center;
+  transform: translateY(0);
+  transition: transform 0.5s ease;
+}
+
+.home-glass-card:hover {
+  transform: translateY(-10px);
+}
+
+.home-glass-card h3 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.features-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.feature-card {
+  padding: 2rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+/* Featured Temples Section */
+.featured-section {
+  text-align: center;
+  padding-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.featured-card {
+  padding: 0;
+  text-align: center;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.featured-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.featured-temple-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.featured-card h3 {
+  color: var(--secondary);
+  margin-bottom: 0.3rem;
+  padding: 0 1.5rem;
+  margin-top: 1rem;
+}
+
+.featured-location {
+  color: var(--primary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  padding: 0 1.5rem;
+}
+
+.featured-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  padding: 0 1.5rem;
+}
+
+.featured-card .btn {
+  margin: 0 1.5rem 1.5rem;
+}
+
+.featured-card h3 {
+  color: var(--secondary);
+  margin-bottom: 0.3rem;
+}
+
+.featured-location {
+  color: var(--primary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.featured-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@media screen and (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .circle-1, .circle-2 {
+    width: 200px;
+    height: 200px;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+}
